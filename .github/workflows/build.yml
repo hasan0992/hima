@@ -10,8 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip project
-        run: unzip -o hima.zip -d proj
+      - name: Unzip newest project
+        run: |
+          z=$(ls hima*.zip | sort -V | tail -1)
+          echo "Using $z"
+          mkdir proj
+          unzip -o "$z" -d proj
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
